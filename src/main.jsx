@@ -237,7 +237,7 @@ function Contact() {
     <section className="contact-section" id="contact">
       <div className="contact-inner page-wrap">
         <div className="contact-heading reveal"><p className="section-kicker">HAVE A GOOD ONE? <span>— 05</span></p><h2>Let's make<br />something <em>matter.</em></h2><p>Have a role, an idea or a tricky system to untangle? Send a note and let's start there.</p><button className="email-copy" type="button" onClick={copyEmail}><span>{EMAIL}</span><b>{copied ? 'COPIED ✓' : 'COPY EMAIL +'}</b></button>
-          <div className="contact-socials">{profileLinks.slice(0, 2).map((item) => <SocialLink item={item} key={item.label} />)}<a className="social-link" href="https://www.instagram.com/miisbxh" target="_blank" rel="noreferrer"><span className="social-code">ig</span>Instagram<Arrow diagonal /></a></div>
+          <div className="contact-socials">{profileLinks.slice(0, 2).map((item) => <SocialLink item={item} key={item.label} />)}<a className="social-link" href="https://www.instagram.com/miisbxh" target="_blank" rel="noreferrer"><span className="social-code">ig</span>Instagram<Arrow diagonal /></a><SocialLink item={profileLinks[2]} key={profileLinks[2].label} /></div>
         </div>
         <form className="contact-form reveal" onSubmit={handleSubmit}>
           <div className="form-top"><span>01 — A QUICK INTRO</span><span>ABOUT 1 MIN</span></div>
