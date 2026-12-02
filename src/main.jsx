@@ -219,8 +219,39 @@ function Contact() {
     const subject = `Portfolio enquiry${project ? ` — ${project}` : ''}`;
     const body = `Hi Mohammad,\n\n${message}\n\n— ${name}\n${fromEmail}`;
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    const encodedSubject = encodeURIComponent(subject);
+    const encodedBody = encodeURIComponent(body);
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    if (/Android/i.test(navigator.userAgent)) {
+      const appUrl = `intent://${EMAIL}?subject=${encodedSubject}&body=${encodedBody}#Intent;scheme=mailto;package=com.google.android.gm;end`;
+      openMobileMailApp(appUrl, gmailUrl);
+    } else if (isIOS) {
+      const appUrl = `googlegmail://co?to=${encodeURIComponent(EMAIL)}&subject=${encodedSubject}&body=${encodedBody}`;
+      openMobileMailApp(appUrl, gmailUrl);
+    } else {
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    }
     setOpened(true);
+  }
+
+  function openMobileMailApp(appUrl, fallbackUrl) {
+    let appWasOpened = false;
+    let fallbackTimer;
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        appWasOpened = true;
+        window.clearTimeout(fallbackTimer);
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.location.href = appUrl;
+    fallbackTimer = window.setTimeout(() => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      if (!appWasOpened && !document.hidden) window.location.href = fallbackUrl;
+    }, 1500);
   }
 
   async function copyEmail() {
