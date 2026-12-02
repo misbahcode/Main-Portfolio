@@ -63,13 +63,13 @@ Follow these steps to run the portfolio on your local machine.
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/misbahcode/My-Portfolio.git
+git clone https://github.com/misbahcode/Main-Portfolio.git
 ```
 
 **2. Navigate to the project directory**
 
 ```bash
-cd My-Portfolio
+cd Main-Portfolio
 ```
 
 **3. Install dependencies**
