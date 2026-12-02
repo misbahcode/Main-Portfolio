@@ -127,7 +127,7 @@ function Header({ theme, onToggleTheme }) {
 
 function Hero() {
   return (
-    <section className="hero page-wrap" id="top">
+    <section className="hero" id="top">
       <div className="hero-copy">
         <div className="eyebrow"><span className="eyebrow-dot" /> FULL-STACK JAVA DEVELOPER <span className="eyebrow-city">/ DELHI, INDIA</span></div>
         <h1>Making<br /><span className="outline-word">complex</span><br />feel <em>simple.</em></h1>
